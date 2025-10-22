@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Interactiva: Calculadora de Corrientazo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* Gris oscuro */
+            color: #F9FAFB; /* Casi blanco */
+            overflow: hidden; /* Evita el scroll vertical */
+        }
+        .slide {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .slide.active {
+            display: flex;
+            opacity: 1;
+        }
+        .code-block {
+            background-color: #1F2937; /* Gris un poco más claro */
+            border-left: 4px solid #3B82F6; /* Azul brillante */
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap; /* Mantiene el formato del código */
+            word-wrap: break-word;
+        }
+        .card {
+            background-color: #1F2937;
+            border: 1px solid #374151;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3), 0 4px 6px -2px rgba(59, 130, 246, 0.2);
+        }
+        .step-content {
+            display: none;
+        }
+        .step-content.active {
+            display: block;
+        }
+        .step-button {
+             background-color: #374151;
+             color: #D1D5DB;
+        }
+        .step-button.active {
+            background-color: #3B82F6;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="flex flex-col h-screen antialiased">
+
+    <!-- Encabezado Fijo -->
+    <header class="w-full p-4 border-b border-gray-700 flex justify-between items-center z-10">
+        <div class="flex items-center space-x-3">
+            <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+            <h1 class="text-lg font-bold text-gray-200">Proyecto 1: Calculadora de Corrientazo</h1>
+        </div>
+        <div id="progress-indicator" class="font-semibold text-blue-400">Paso 1 de 7</div>
+    </header>
+
+    <!-- Contenedor Principal de Diapositivas -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-8 overflow-hidden">
+        <div id="slides-container" class="w-full h-full max-w-4xl mx-auto">
+
+            <!-- Slide 1: ¡El Reto! -->
+            <div class="slide active flex-col justify-center items-center text-center h-full">
+                <h2 class="text-5xl md:text-6xl font-black tracking-tight mb-4">¡Bienvenido, <span class="text-blue-500">Programador</span>! 💻</h2>
+                <p class="text-lg md:text-xl text-gray-400 mb-6 max-w-2xl">
+                    Este es tu primer gran proyecto. Para comenzar y personalizar tu certificado final, por favor escribe tu nombre:
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-2">
+                     <input type="text" id="student-name" class="bg-gray-700 border border-gray-600 text-white text-lg rounded-lg p-3 w-72 text-center" placeholder="Escribe tu nombre aquí...">
+                     <button id="start-btn" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-6 rounded-lg text-lg transition-colors">Comenzar Proyecto</button>
+                </div>
+                
+                <p class="text-md text-gray-500 mt-8 max-w-2xl">
+                    Piensa en esto como el "Ajiaco" de la programación. Usaremos ingredientes que ya conoces y los mezclaremos con trucos nuevos para crear algo genial.
+                </p>
+            </div>
+
+            <!-- Slide 2: ¿Qué Vamos a Aprender? -->
+            <div class="slide flex-col justify-center items-center text-center h-full">
+                <h2 class="text-4xl font-bold mb-8">Los Objetivos del Proyecto 🎯</h2>
+                <div class="grid md:grid-cols-3 gap-6 w-full">
+                    <div class="card p-6 rounded-lg text-left">
+                        <div class="text-blue-400 mb-3">
+                           <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">PREGUNTARLE AL USUARIO</h3>
+                        <p class="text-gray-400 text-sm">Aprenderás a pedirle información a la persona que usa tu programa con una herramienta nueva llamada `input()`.</p>
+                    </div>
+                    <div class="card p-6 rounded-lg text-left">
+                        <div class="text-blue-400 mb-3">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h5M5.293 9.293a1 1 0 011.414 0l.707.707a1 1 0 001.414 0l.707-.707a1 1 0 011.414 0l.707.707a1 1 0 001.414 0l.707-.707a1 1 0 011.414 0l.707.707a1 1 0 001.414 0l.707-.707M20 20v-5h-5"></path></svg>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">CONVERTIR DATOS</h3>
+                        <p class="text-gray-400 text-sm">Descubrirás cómo "traducir" el texto que te da el usuario (como "5000") a un número real que podamos sumar.</p>
+                    </div>
+                    <div class="card p-6 rounded-lg text-left">
+                         <div class="text-blue-400 mb-3">
+                           <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">TOMAR DECISIONES</h3>
+                        <p class="text-gray-400 text-sm">Tu programa podrá "opinar" si el almuerzo estuvo caro o barato, usando la lógica de `if / else` que ya practicaste.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Herramienta Nueva #1: input() -->
+            <div class="slide flex-col justify-center items-start text-left h-full">
+                <h2 class="text-4xl font-bold mb-2">Conoce a <code class="text-blue-400">input()</code>: El "Mesero" de tu Programa 🧑‍🍳</h2>
+                <p class="text-gray-400 mb-6">Imagina que tu programa es un restaurante. `input()` es el mesero que toma la orden.</p>
+                <div class="w-full p-6 card rounded-lg">
+                    <h3 class="font-bold text-xl mb-4">¡LA REGLA DE ORO! 🔑</h3>
+                    <p class="mb-4"><code>input()</code> SIEMPRE te da los datos como <span class="font-bold text-yellow-400">TEXTO (String)</span>. Si el usuario escribe <code class="bg-gray-700 p-1 rounded">5000</code>, <code>input()</code> te entrega el <strong>texto</strong> <code class="bg-gray-700 p-1 rounded">"5000"</code>, no el <strong>número</strong> 5000.</p>
+                    <div class="code-block">
+<span class="text-gray-400"># Así se usa:</span>
+<br>
+<span class="text-pink-400">precio_sopa_texto</span> = <span class="text-green-400">input</span>(<span class="text-yellow-400">"¿Cuánto vale la sopa?: "</span>)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Herramienta Nueva #2: int() -->
+            <div class="slide flex-col justify-center items-start text-left h-full">
+                <h2 class="text-4xl font-bold mb-2">Conoce a <code class="text-blue-400">int()</code>: El "Traductor" de tu Programa 📚</h2>
+                 <p class="text-gray-400 mb-6">Como <code>input()</code> nos da todo en texto, no podemos sumar. Para la compu, <code class="bg-gray-700 p-1 rounded">"5000" + "12000"</code> no es `17000`, ¡es `500012000`!</p>
+                <div class="w-full p-6 card rounded-lg">
+                    <h3 class="font-bold text-xl mb-4">Concepto Clave 💡</h3>
+                    <p class="mb-4"><code>int()</code> es un traductor. Toma un texto que *parece* un número y lo convierte en un número de verdad (un *Integer* o entero).</p>
+                    <div class="text-center my-4 p-4 bg-gray-900 rounded-lg">
+                        <code class="text-yellow-400 text-lg">"12000"</code> <span class="text-gray-400 mx-2 text-2xl font-bold">&rarr;</span> <code class="text-blue-400 text-lg">int()</code> <span class="text-gray-400 mx-2 text-2xl font-bold">&rarr;</span> <code class="text-green-400 text-lg">12000</code>
+                    </div>
+                    <div class="code-block">
+<span class="text-gray-400"># 1. Tenemos el texto que nos dio input()</span>
+<br>
+<span class="text-pink-400">precio_sopa_texto</span> = <span class="text-yellow-400">"12000"</span>
+<br><br>
+<span class="text-gray-400"># 2. Usamos int() para "traducirlo" y guardarlo</span>
+<br>
+<span class="text-pink-400">precio_sopa_num</span> = <span class="text-green-400">int</span>(precio_sopa_texto)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5: ¡Manos a la Obra! -->
+            <div class="slide flex-col justify-center items-start text-left h-full">
+                <h2 class="text-4xl font-bold mb-2">¡A Cocinar! Construyamos la Calculadora 🍳</h2>
+                <p class="text-gray-400 mb-4">Abre tu editor de código y sigue estos pasos uno por uno.</p>
+                <div class="w-full flex">
+                    <!-- Botones de Pasos -->
+                    <div class="flex flex-col mr-6 space-y-2">
+                        <button class="step-button active text-left p-3 rounded-lg" onclick="showStep(0)">Paso 1: Bienvenida</button>
+                        <button class="step-button text-left p-3 rounded-lg" onclick="showStep(1)">Paso 2: La Orden</button>
+                        <button class="step-button text-left p-3 rounded-lg" onclick="showStep(2)">Paso 3: Traducción</button>
+                        <button class="step-button text-left p-3 rounded-lg" onclick="showStep(3)">Paso 4: La Suma</button>
+                        <button class="step-button text-left p-3 rounded-lg" onclick="showStep(4)">Paso 5: La Cuenta</button>
+                        <button class="step-button text-left p-3 rounded-lg" onclick="showStep(5)">Paso 6: El Veredicto</button>
+                    </div>
+                    <!-- Contenido de Pasos -->
+                    <div class="flex-grow card p-6 rounded-lg">
+                        <div class="step-content active">
+                            <h3 class="font-bold text-xl mb-2">Paso 1: La Bienvenida</h3>
+                            <p class="text-gray-400 mb-4">Todo buen programa saluda. Empecemos con un `print`.</p>
+                            <div class="code-block"><span class="text-green-400">print</span>(<span class="text-yellow-400">"--- Calculadora de Almuerzo 'Corrientazo' ---"</span>)<br><span class="text-green-400">print</span>(<span class="text-yellow-400">"Por favor, ingresa los precios de tu almuerzo."</span>)</div>
+                        </div>
+                        <div class="step-content">
+                            <h3 class="font-bold text-xl mb-2">Paso 2: Tomar la Orden</h3>
+                            <p class="text-gray-400 mb-4">Usemos a nuestro "mesero" `input()` para preguntar los precios.</p>
+                            <div class="code-block"><span class="text-pink-400">precio_sopa_texto</span> = <span class="text-green-400">input</span>(<span class="text-yellow-400">"¿Cuánto vale la sopa?: "</span>)<br><span class="text-pink-400">precio_seco_texto</span> = <span class="text-green-400">input</span>(<span class="text-yellow-400">"¿Cuánto vale el seco?: "</span>)<br><span class="text-pink-400">precio_bebida_texto</span> = <span class="text-green-400">input</span>(<span class="text-yellow-400">"¿Cuánto vale la bebida?: "</span>)</div>
+                        </div>
+                         <div class="step-content">
+                            <h3 class="font-bold text-xl mb-2">Paso 3: La Traducción</h3>
+                            <p class="text-gray-400 mb-4">¡El paso clave! Vamos a "traducir" esos textos a números con `int()`.</p>
+                            <div class="code-block"><span class="text-pink-400">precio_sopa_num</span> = <span class="text-green-400">int</span>(precio_sopa_texto)<br><span class="text-pink-400">precio_seco_num</span> = <span class="text-green-400">int</span>(precio_seco_texto)<br><span class="text-pink-400">precio_bebida_num</span> = <span class="text-green-400">int</span>(precio_bebida_texto)</div>
+                        </div>
+                         <div class="step-content">
+                            <h3 class="font-bold text-xl mb-2">Paso 4: Sacar la Cuenta</h3>
+                            <p class="text-gray-400 mb-4">Ahora que SÍ tenemos números, podemos sumarlos.</p>
+                            <div class="code-block"><span class="text-pink-400">total_a_pagar</span> = precio_sopa_num + precio_seco_num + precio_bebida_num</div>
+                        </div>
+                         <div class="step-content">
+                            <h3 class="font-bold text-xl mb-2">Paso 5: Mostrar el Total</h3>
+                            <p class="text-gray-400 mb-4">Vamos a decirle al usuario cuánto es. Recuerda usar `str()` para unir texto con números.</p>
+                            <div class="code-block"><span class="text-green-400">print</span>(<span class="text-yellow-400">"\\n--- Cuenta de Cobro ---"</span>)<br><span class="text-green-400">print</span>(<span class="text-yellow-400">"El total de tu almuerzo es: $"</span> + <span class="text-green-400">str</span>(total_a_pagar))</div>
+                        </div>
+                         <div class="step-content">
+                            <h3 class="font-bold text-xl mb-2">Paso 6: El Veredicto</h3>
+                            <p class="text-gray-400 mb-4">Vamos a usar `if / else` para opinar sobre el precio.</p>
+                            <div class="code-block"><span class="text-purple-400">if</span> total_a_pagar > <span class="text-orange-400">20000</span>:<br>    <span class="text-green-400">print</span>(<span class="text-yellow-400">"¡Uy, parce! Ese corrientazo salió caro."</span>)<br><span class="text-purple-400">else</span>:<br>    <span class="text-green-400">print</span>(<span class="text-yellow-400">"¡Excelente precio! ¡Buen provecho!"</span>)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 6: El Plato Completo -->
+            <div class="slide flex-col justify-center items-start text-left h-full">
+                <h2 class="text-4xl font-bold mb-2">El Código Completo 📄</h2>
+                <p class="text-gray-400 mb-4">¡Así se ve todo junto! Compara tu código con este. Puedes copiarlo con el botón.</p>
+                <div class="w-full relative">
+                    <span id="copy-feedback" class="hidden absolute top-2 right-20 bg-green-500 text-white text-xs font-bold py-1 px-2 rounded-md">¡Copiado!</span>
+                    <span id="copy-error" class="hidden absolute top-2 right-20 bg-red-500 text-white text-xs font-bold py-1 px-2 rounded-md">¡Error!</span>
+                    <button onclick="copyCode()" class="absolute top-2 right-2 bg-gray-600 hover:bg-blue-500 text-white font-bold py-1 px-3 rounded text-sm">Copiar</button>
+                    <pre id="full-code-block" class="code-block w-full text-sm overflow-x-auto">
+# --- Calculadora de Almuerzo 'Corrientazo' ---
+
+# Paso 1: Mensaje de bienvenida
+print("--- Calculadora de Almuerzo 'Corrientazo' ---")
+print("Por favor, ingresa los precios de tu almuerzo.")
+
+# Paso 2: Pedir los datos al usuario (siempre como texto)
+precio_sopa_texto = input("¿Cuánto vale la sopa?: ")
+precio_seco_texto = input("¿Cuánto vale el seco?: ")
+precio_bebida_texto = input("¿Cuánto vale la bebida?: ")
+
+# Paso 3: Convertir el texto a números enteros
+precio_sopa_num = int(precio_sopa_texto)
+precio_seco_num = int(precio_seco_texto)
+precio_bebida_num = int(precio_bebida_texto)
+
+# Paso 4: Calcular el total
+total_a_pagar = precio_sopa_num + precio_seco_num + precio_bebida_num
+
+# Paso 5: Mostrar el resultado
+print("\n--- Cuenta de Cobro ---")
+print("El total de tu almuerzo es: $" + str(total_a_pagar))
+
+# Paso 6: Dar una opinión sobre el precio
+if total_a_pagar > 20000:
+    print("¡Uy, parce! Ese corrientazo salió caro.")
+else:
+    print("¡Excelente precio! ¡Buen provecho!")</pre>
+                </div>
+            </div>
+
+            <!-- Slide 7: ¡Lo Lograste! -->
+            <div class="slide flex-col justify-center items-center text-center h-full">
+                 <div class="text-yellow-400 mb-6">
+                    <!-- Icono de Trofeo -->
+                    <svg class="w-24 h-24" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M15.164 2.062a.75.75 0 01.672.41l3.25 6.5a.75.75 0 01-.326.96l-3.25 1.625a.75.75 0 01-.812-.06l-1.141-.806a.75.75 0 00-.914 0l-1.14.806a.75.75 0 01-.812.06l-3.25-1.625a.75.75 0 01-.326-.96l3.25-6.5a.75.75 0 01.672-.41h6.336zM13.84 3.562H10.16l-2.6 5.2 2.6 1.3 1.14-.806a2.25 2.25 0 012.742 0l1.14.806 2.6-1.3-2.6-5.2z" clip-rule="evenodd" /><path d="M12 13.5a.75.75 0 01.75.75v3.75h1.5a.75.75 0 010 1.5h-4.5a.75.75 0 010-1.5h1.5V14.25a.75.75 0 01.75-.75z" /><path d="M8.25 21a.75.75 0 01.75-.75h6a.75.75 0 010 1.5H9a.75.75 0 01-.75-.75z" /></svg>
+                 </div>
+                <h2 class="text-2xl font-bold mb-3 text-gray-300">¡Certificado de Finalización!</h2>
+                <p class="text-lg text-gray-400 mb-4 max-w-2xl">Se le otorga este certificado a:</p>
+                
+                <h1 id="diploma-name" class="text-5xl font-black mb-6 text-blue-400">Programador</h1>
+                
+                <p class="text-lg text-gray-400 mb-6 max-w-2xl">Por completar exitosamente el proyecto:<br><span class="font-bold text-lg text-white">"Calculadora de Corrientazo"</span></p>
+                
+                <div class="bg-gray-800 p-4 rounded-lg border border-gray-700 text-left w-full max-w-2xl">
+                    <h3 class="font-bold mb-2">Desafío Opcional:</h3>
+                     <ul class="list-disc list-inside text-gray-400 text-sm space-y-1">
+                        <li>Añade el precio del "postre" a la suma.</li>
+                        <li>Cambia el límite para que diga "caro" solo si pasa de $25.000.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Navegación Fija -->
+    <footer class="w-full p-4 flex justify-center items-center space-x-4 z-10">
+        <button id="prev-btn" onclick="changeSlide(-1)" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-6 rounded-lg transition-colors">❮ Anterior</button>
+        <button id="next-btn" onclick="changeSlide(1)" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-6 rounded-lg transition-colors">Siguiente ❯</button>
+        <button id="restart-btn" onclick="goToSlide(0)" class="hidden bg-green-600 hover:bg-green-500 text-white font-bold py-2 px-6 rounded-lg transition-colors">Volver al Inicio</button>
+    </footer>
+
+<script>
+    let currentSlide = 0;
+    let studentName = "Programador"; // Variable global para el nombre
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const restartBtn = document.getElementById('restart-btn');
+    const progressIndicator = document.getElementById('progress-indicator');
+
+    function showSlide(n) {
+        slides.forEach(slide => slide.classList.remove('active'));
+        slides[n].classList.add('active');
+
+        // Actualizar diploma en la última slide
+        if (n === totalSlides - 1) {
+            document.getElementById('diploma-name').textContent = studentName;
+        }
+
+        // Actualizar indicador de progreso
+        progressIndicator.textContent = `Paso ${n + 1} de ${totalSlides}`;
+
+        // Lógica de botones de navegación
+        prevBtn.style.display = n === 0 ? 'none' : 'inline-block';
+        nextBtn.style.display = n === totalSlides - 1 ? 'none' : 'inline-block';
+        restartBtn.style.display = n === totalSlides - 1 ? 'inline-block' : 'none';
+        progressIndicator.style.display = n === totalSlides - 1 ? 'none' : 'block';
+    }
+
+    function changeSlide(direction) {
+        currentSlide += direction;
+        if (currentSlide < 0) {
+            currentSlide = 0;
+        }
+        if (currentSlide >= totalSlides) {
+            currentSlide = totalSlides - 1;
+        }
+        showSlide(currentSlide);
+    }
+    
+    function goToSlide(n) {
+        currentSlide = n;
+        showSlide(n);
+    }
+
+    // Lógica para los pasos dentro del Slide 5
+    const stepButtons = document.querySelectorAll('.step-button');
+    const stepContents = document.querySelectorAll('.step-content');
+
+    function showStep(n) {
+        stepButtons.forEach(btn => btn.classList.remove('active'));
+        stepContents.forEach(content => content.classList.remove('active'));
+        
+        stepButtons[n].classList.add('active');
+        stepContents[n].classList.add('active');
+    }
+
+    // Lógica para copiar código
+    function copyCode() {
+        const codeBlock = document.getElementById('full-code-block');
+        const textToCopy = codeBlock.innerText;
+        const feedback = document.getElementById('copy-feedback');
+        const errorFeedback = document.getElementById('copy-error');
+        
+        // Ocultar mensajes anteriores
+        feedback.style.display = 'none';
+        errorFeedback.style.display = 'none';
+        
+        // Usamos document.execCommand para compatibilidad con el iframe
+        const textArea = document.createElement('textarea');
+        textArea.value = textToCopy;
+        document.body.appendChild(textArea);
+        textArea.select();
+        try {
+            document.execCommand('copy');
+            // Mostrar feedback positivo
+            feedback.style.display = 'inline';
+            setTimeout(() => { feedback.style.display = 'none'; }, 2000);
+        } catch (err) {
+            console.error('No se pudo copiar el código', err);
+            // Mostrar feedback de error
+            errorFeedback.style.display = 'inline';
+            setTimeout(() => { errorFeedback.style.display = 'none'; }, 2000);
+        }
+        document.body.removeChild(textArea);
+    }
+
+    // Mostrar la primera diapositiva al cargar
+    document.addEventListener('DOMContentLoaded', () => {
+        showSlide(currentSlide);
+        
+        // Listener para el botón de "Comenzar" en la slide 1
+        document.getElementById('start-btn').addEventListener('click', () => {
+            const nameInput = document.getElementById('student-name');
+            if (nameInput.value.trim() !== "") {
+                studentName = nameInput.value.trim();
+            }
+            changeSlide(1); // Avanzar a la siguiente diapositiva
+        });
+    });
+
+</script>
+
+</body>
+</html>
+
+
